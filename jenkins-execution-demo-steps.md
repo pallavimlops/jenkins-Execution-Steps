@@ -227,7 +227,7 @@ eksctl create cluster \
   --name jenkins-demo-1 \
   --region us-east-1 \
   --nodegroup-name demo-workers \
-  --node-type t3.medium \
+  --node-type t3.small \
   --nodes 2 \
   --nodes-min 1 \
   --nodes-max 3 \
@@ -239,9 +239,7 @@ Wait 15-20 minutes okay!
 ```
 
 ---
-
-## STEP 17 — If Nodegroup Not Created (Create Manually)
-
+If Node Role is not created , create using below steps, without this nodes will not be created !!!
 ```bash
 # Create IAM role for nodes
 cat > node-trust-policy.json << 'EOF'
@@ -275,16 +273,7 @@ aws iam attach-role-policy \
   --role-name eksNodeRole \
   --policy-arn arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly
 
-# Create nodegroup
-aws eks create-nodegroup \
-  --cluster-name jenkins-demo-1 \
-  --nodegroup-name demo-workers-jenkins \
-  --node-role arn:aws:iam::550651695287:role/eksNodeRole \
-  --subnets $(aws eks describe-cluster --name jenkins-demo-1 --region us-east-1 --query 'cluster.resourcesVpcConfig.subnetIds' --output text) \
-  --instance-types t3.medium \
-  --scaling-config minSize=1,maxSize=3,desiredSize=2 \
-  --region us-east-1
-```
+
 
 ---
 
